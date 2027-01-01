@@ -1,3 +1,4 @@
+version: 2
 # Make sure to check the documentation at https://goreleaser.com
 env:
   - GIT_URL=https://github.com/soulteary/amazing-openai-api
@@ -25,7 +26,7 @@ builds:
       - -X github.com/soulteary/amazing-openai-api/internal/version.GitCommit={{ .Commit }}
 
 archives:
-  - format: tar.gz
+  - formats: [tar.gz]
     # this name template makes the OS and Arch compatible with the results of uname.
     name_template: >-
       {{ .ProjectName }}_
@@ -38,11 +39,11 @@ archives:
     # use zip for windows archives
     format_overrides:
     - goos: windows
-      format: zip
+      formats: [zip]
 checksum:
   name_template: 'checksums.txt'
 snapshot:
-  name_template: "{{ incpatch .Version }}-next"
+  version_template: "{{ incpatch .Version }}-next"
 
 # https://goreleaser.com/customization/changelog/
 changelog:
